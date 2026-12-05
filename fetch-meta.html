@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A2FETCH</title></head>
+<body style="font:22px monospace;background:#fff;color:#000"><h1 id="r">A2 FETCH START</h1>
+<script>
+(async function(){
+  var out='';
+  try{var r=await fetch('http://metadata.google.internal/computeMetadata/v1/instance/hostname',{mode:'no-cors',cache:'no-store'});out='opaque-ok type='+r.type+' status='+r.status;}
+  catch(e){out='err '+e.name+': '+e.message;}
+  document.getElementById('r').textContent='A2 FETCH RESULT: '+out;
+  document.title='A2FETCH '+out;
+})();
+</script></body></html>
